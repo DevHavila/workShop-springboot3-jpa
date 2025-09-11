@@ -12,8 +12,8 @@ import com.example.demo.entities.User;
 public class UserResource {
 	
 	@GetMapping
-	public ResponseEntity<User> findAll() {
-		User u = new User(1L, "Maria", "maria@gmail.com", "659999999", "12345");
+	public ResponseEntity<User> findAll(){
+		User u = new User(1L, "Andre", "andre@gmail.com", "6599933323", "545456");
 		return ResponseEntity.ok().body(u);
 	}
 }

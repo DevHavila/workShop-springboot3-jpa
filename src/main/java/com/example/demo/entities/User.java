@@ -2,10 +2,20 @@ package com.example.demo.entities;
 
 import java.io.Serializable;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "TB_USER")  // evita conflito com a palavra reservada USER
 public class User implements Serializable{
-	
-	
+
 	private static final long serialVersionUID = 1L;
+	
+    @Id // <- Indica a chave primária
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // <- Gera ID automático	
 	
 	private Long id;
 	private String name;
@@ -13,7 +23,7 @@ public class User implements Serializable{
 	private String phone;
 	private String password;
 	
-	public User() {
+	public User () {
 	}
 
 	public User(Long id, String name, String email, String phone, String password) {
@@ -66,6 +76,14 @@ public class User implements Serializable{
 	}
 
 	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + ((id == null) ? 0 : id.hashCode());
+		return result;
+	}
+
+	@Override
 	public boolean equals(Object obj) {
 		if (this == obj)
 			return true;
@@ -83,5 +101,5 @@ public class User implements Serializable{
 	}
 	
 	
-	
+
 }
